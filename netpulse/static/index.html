@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NetPulse Monitor — Live Network Diagnostics</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="pulse-dot"></span>
+      <div>
+        <h1>NetPulse Monitor</h1>
+        <p>Multi-protocol TCP · HTTP/S · DNS · TLS Expiry Telemetry</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="refreshBtn" class="btn btn-primary">Run Probe Now</button>
+      <a href="/api/export.csv" class="btn btn-ghost">Export CSV</a>
+      <a href="/api/export.json" class="btn btn-ghost">Export JSON</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid" id="kpiGrid">
+      <div class="kpi-card">
+        <span class="kpi-label">Monitored Endpoints</span>
+        <strong class="kpi-value" id="kpiTotal">-</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Healthy (UP)</span>
+        <strong class="kpi-value text-up" id="kpiUp">-</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Unreachable (DOWN)</span>
+        <strong class="kpi-value text-down" id="kpiDown">-</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Mean Latency</span>
+        <strong class="kpi-value" id="kpiLatency">-</strong>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Add Endpoint Target</h2>
+      </div>
+      <form id="addTargetForm" class="target-form">
+        <input type="text" id="tName" placeholder="Service name (e.g. Core Router)" required />
+        <input type="text" id="tHost" placeholder="Host or IP (e.g. 1.1.1.1)" required />
+        <select id="tProto">
+          <option value="https">HTTPS</option>
+          <option value="http">HTTP</option>
+          <option value="tcp">TCP</option>
+          <option value="dns">DNS</option>
+        </select>
+        <input type="number" id="tPort" placeholder="Port (443)" value="443" min="1" max="65535" required />
+        <button type="submit" class="btn btn-primary">+ Add Target</button>
+      </form>
+    </section>
+
+    <section class="cards-grid" id="targetsGrid"></section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>State Transition &amp; Incident Log</h2>
+      </div>
+      <ul id="incidentList" class="incident-list">
+        <li class="muted">No state transitions recorded yet.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

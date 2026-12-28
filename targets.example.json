@@ -1,0 +1,32 @@
+[
+  {
+    "id": "cf-dns",
+    "name": "Cloudflare DNS",
+    "host": "1.1.1.1",
+    "port": 53,
+    "protocol": "tcp"
+  },
+  {
+    "id": "google-dns",
+    "name": "Google Public DNS",
+    "host": "8.8.8.8",
+    "port": 53,
+    "protocol": "tcp"
+  },
+  {
+    "id": "github-https",
+    "name": "GitHub Web",
+    "host": "github.com",
+    "port": 443,
+    "protocol": "https",
+    "path": "/"
+  },
+  {
+    "id": "tuke-https",
+    "name": "TUKE Portal",
+    "host": "www.tuke.sk",
+    "port": 443,
+    "protocol": "https",
+    "path": "/"
+  }
+]
